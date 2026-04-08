@@ -17,12 +17,11 @@ public class ListingController {
         this.producerService = producerService;
     }
 
-    // ตัวอย่างการเรียกใช้งาน http://localhost:8080/close-listing?listingId=LST-9999&unitNo=1704&finalPrice=3450000
-    @GetMapping("/close-listing")
     public String closeListing(
             @RequestParam String listingId, 
             @RequestParam String buyerId, 
-            @RequestParam double finalSellingPrice) {
+            @RequestParam double finalSellingPrice
+        ) {
 
         String closedAt = LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
         ListingClosedEvent event = new ListingClosedEvent(listingId, buyerId, finalSellingPrice, closedAt);
